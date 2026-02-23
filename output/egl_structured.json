@@ -1,0 +1,69 @@
+{
+    "document_type": "sea_waybill",
+    "waybill_bl_number": "EGLV022100200355",
+    "booking_number": "",
+    "voyage_number": "",
+    "shipper": {
+        "name": "SHIMIZU CORPORATION",
+        "address": "2-16-1_KYOBASHI, CHUO-KU,TOKYO",
+        "phone": "+81-3-3561-1111"
+    },
+    "consignee": {
+        "name": "THE GOVERNMENT OF THE REPUBLIC OF THE PHILIPPINES THROUGH THE DEPARTMENT OF PUBLIC WORKS AND HIGHWAYS DPWH",
+        "address": "2ND STREET PORT AREA MANILA, PHILIPPINES",
+        "tax_id": "34-826-363-000"
+    },
+    "notify_party": {
+        "name": "SHIMIZU-ULTICON-TAKENAKA JV",
+        "address": "SHOPPES AT WOODLANE, FLOOR DIVERSION ROAD, BRGY. MA-A, 2ND, DAVAO CITY",
+        "contact": "NODA HIDEKI, TEL:+63-917-834-3396"
+    },
+    "vessel_details": {
+        "vessel_name": "M.V. EVER BLOOM 0958-048A",
+        "voyage_number": "",
+        "port_of_loading": "",
+        "port_of_discharge": "",
+        "place_of_receipt": "",
+        "place_of_delivery": "",
+        "freight_paid_at": "",
+        "number_of_originals": "",
+        "on_board_date": ""
+    },
+    "containers": [
+        {
+            "container_no": "EITU3027858",
+            "container_type": "1X20",
+            "seal_no": "EMCQWJ4390",
+            "packages": "15 PALLETS",
+            "description": "PROJECT DAVAO CITY BYPASS",
+            "gross_weight_kgs": "12757.000",
+            "tare_kgs": "",
+            "cbm": "15.6800",
+            "oversize_note": ""
+        }
+    ],
+    "totals": {
+        "total_containers": "1",
+        "total_gross_weight_kgs": "12757.000",
+        "total_tare_kgs": "",
+        "total_cbm": "15.6800"
+    },
+    "hs_codes": [
+        "3824.99"
+    ],
+    "freight_terms": "OCEAN FREIGHT PREPAID",
+    "charges": [],
+    "additional_info": {
+        "date_of_issue": "MON NOV 01 2021",
+        "place_of_issue": "",
+        "tax_ids": [
+            "34-826-363-000",
+            "766-142-825-000"
+        ],
+        "zip_code": "1018",
+        "movement_type": "",
+        "carrier": "EVERGREEN LINE",
+        "signed_by": "",
+        "remarks": ""
+    }
+}

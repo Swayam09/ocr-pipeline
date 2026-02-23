@@ -1,0 +1,105 @@
+{
+    "document_type": "debit_note",
+    "waybill_bl_number": "YOK21009155",
+    "booking_number": "",
+    "voyage_number": "YM CAPACITY (YCA ) / 014",
+    "shipper": {
+        "name": "HAKOVO PTE. LTD",
+        "address": "2F, PASIR PANJANG TERMINAL, PSA BUILDING 3, 3 HARBOUR DRIVE, SINGAPORE 117404",
+        "phone": ""
+    },
+    "consignee": {
+        "name": "",
+        "address": "",
+        "tax_id": ""
+    },
+    "notify_party": {
+        "name": "",
+        "address": "",
+        "contact": ""
+    },
+    "vessel_details": {
+        "vessel_name": "YM CAPACITY",
+        "voyage_number": "014",
+        "port_of_loading": "YOKOHAMA, JAPAN",
+        "port_of_discharge": "DILI",
+        "place_of_receipt": "YOKOHAMA, CY",
+        "place_of_delivery": "DILI",
+        "freight_paid_at": "",
+        "number_of_originals": "",
+        "on_board_date": "04-12-2021"
+    },
+    "containers": [
+        {
+            "container_no": "FCIU4306072",
+            "container_type": "20DC",
+            "seal_no": "",
+            "packages": "",
+            "description": "",
+            "gross_weight_kgs": "",
+            "tare_kgs": "",
+            "cbm": "",
+            "oversize_note": ""
+        },
+        {
+            "container_no": "PCIU1926383",
+            "container_type": "20DC",
+            "seal_no": "",
+            "packages": "",
+            "description": "",
+            "gross_weight_kgs": "",
+            "tare_kgs": "",
+            "cbm": "",
+            "oversize_note": ""
+        },
+        {
+            "container_no": "PCIU2803700",
+            "container_type": "20DC",
+            "seal_no": "",
+            "packages": "",
+            "description": "",
+            "gross_weight_kgs": "",
+            "tare_kgs": "",
+            "cbm": "",
+            "oversize_note": ""
+        }
+    ],
+    "totals": {
+        "total_containers": "3",
+        "total_gross_weight_kgs": "",
+        "total_tare_kgs": "",
+        "total_cbm": ""
+    },
+    "hs_codes": [],
+    "freight_terms": "FREIGHT PREPAID",
+    "charges": [
+        {
+            "description": "SURCHARGES OCEAN FREIGHT AND",
+            "quantity": "3.0",
+            "rate": "2600.00",
+            "currency": "USD",
+            "roe": "1.0000",
+            "total_usd": "7800.00",
+            "total_sgd": "10745.28"
+        },
+        {
+            "description": "DG SURCHARGE",
+            "quantity": "3.0",
+            "rate": "350.00",
+            "currency": "USD",
+            "roe": "1.0000",
+            "total_usd": "1050.00",
+            "total_sgd": "1446.48"
+        }
+    ],
+    "additional_info": {
+        "date_of_issue": "08-12-2021",
+        "place_of_issue": "",
+        "tax_ids": [],
+        "zip_code": "",
+        "movement_type": "",
+        "carrier": "Mariana Express Lines Pte Ltd",
+        "signed_by": "",
+        "remarks": "CHEQUE PAYABLE TO: MARIANA SHIPPING PTE LTD. Please pay in full and bank charges are for the REMItrers account. Interest of 2% per month will be charged for overdue payment."
+    }
+}

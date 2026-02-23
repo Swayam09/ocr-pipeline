@@ -1,0 +1,75 @@
+{
+    "document_type": "bill_of_lading",
+    "waybill_bl_number": "QSSG9155926",
+    "booking_number": "QSSG9155926",
+    "voyage_number": "098W",
+    "shipper": {
+        "name": "SHANGHAI WANNIANQING INTERNATIONAL LOGISTICS CO.,LTD",
+        "address": "NO.525 NORTH SICHUAN ROAD HONGKOU DISTRICT,*",
+        "phone": "0086-21-65876766"
+    },
+    "consignee": {
+        "name": "HAKOVO PTE LTD.",
+        "address": "2ND FLOOR PASIR PANJANG TERMINAL PSA BUILDING 3 3 HARBOUR DRIVE 117404 SINGAPORE",
+        "tax_id": "201608305N"
+    },
+    "notify_party": {
+        "name": "HAULIO PTE LTD",
+        "address": "115A COMMONWEALTH DRIVE #05-01 SINGAPORE 149596",
+        "contact": "JASON TAN-94560302, JASON.TAN@HAULIO.IO"
+    },
+    "vessel_details": {
+        "vessel_name": "HYUNDAI OAKLAND V",
+        "voyage_number": "098W",
+        "port_of_loading": "SHANGHAI",
+        "port_of_discharge": "SINGAPORE",
+        "place_of_receipt": "SHANGHAI",
+        "place_of_delivery": "SINGAPORE",
+        "freight_paid_at": "",
+        "number_of_originals": "THREE(3)",
+        "on_board_date": "AUG.08,2020"
+    },
+    "containers": [
+        {
+            "container_no": "HMMU6279926",
+            "container_type": "",
+            "seal_no": "192632133",
+            "packages": "",
+            "description": "",
+            "gross_weight_kgs": "",
+            "tare_kgs": "",
+            "cbm": "",
+            "oversize_note": ""
+        },
+        {
+            "container_no": "KOCU4360486",
+            "container_type": "",
+            "seal_no": "192632096",
+            "packages": "",
+            "description": "",
+            "gross_weight_kgs": "",
+            "tare_kgs": "",
+            "cbm": "",
+            "oversize_note": ""
+        }
+    ],
+    "totals": {
+        "total_containers": "13",
+        "total_gross_weight_kgs": "17,450.0000",
+        "total_tare_kgs": "",
+        "total_cbm": "80.0400"
+    },
+    "hs_codes": [],
+    "freight_terms": "FREIGHT AS ARRANGED",
+    "charges": [],
+    "additional_info": {
+        "date_of_issue": "10-Aug-2020",
+        "place_of_issue": "SHANGHAI,CHINA",
+        "tax_ids": [],
+        "zip_code": "",
+        "movement_type": "",
+        "carrier": "HMM",
+        "signed_by": "",
+        "remarks": ""
+    }
+}

@@ -1,0 +1,67 @@
+{
+    "document_type": "sea_waybill",
+    "waybill_bl_number": "COAU7882871910",
+    "booking_number": "7882871910",
+    "voyage_number": "078S",
+    "shipper": {
+        "name": "SHANGHAI YINGHUANG INTERNATIONAL LOGISTICS CO.,LTD",
+        "address": "7TH FLOOR, BUILDING A, LONGCHANG ROAD,YANGPU DISTRICT, SHANGHAI",
+        "phone": ""
+    },
+    "consignee": {
+        "name": "HAKOVO PTE LTD",
+        "address": "PSA BUILDING 3, 3 HARBOUR DRIVE, SINGAPORE 117404",
+        "tax_id": "201608305N"
+    },
+    "notify_party": {
+        "name": "SAME AS CONSIGNEE",
+        "address": "",
+        "contact": ""
+    },
+    "vessel_details": {
+        "vessel_name": "COSCO COLOMBO",
+        "voyage_number": "078S",
+        "port_of_loading": "SHANGHAI, CHINA",
+        "port_of_discharge": "SINGAPORE",
+        "place_of_receipt": "SHANGHAI, CHINA",
+        "place_of_delivery": "SINGAPORE",
+        "freight_paid_at": "",
+        "number_of_originals": "",
+        "on_board_date": "5 SEP 2021"
+    },
+    "containers": [
+        {
+            "container_no": "GCXU5476224",
+            "container_type": "40HQ",
+            "seal_no": "CN342540",
+            "packages": "112",
+            "description": "STEEL DOOR 13 SETS, CARTONS WOODEN DOOR 66SETS",
+            "gross_weight_kgs": "3386.000",
+            "tare_kgs": "",
+            "cbm": "24.1100",
+            "oversize_note": ""
+        }
+    ],
+    "totals": {
+        "total_containers": "1",
+        "total_gross_weight_kgs": "3386.000",
+        "total_tare_kgs": "",
+        "total_cbm": "24.1100"
+    },
+    "hs_codes": [
+        "7308.30.00",
+        "4418.20.00"
+    ],
+    "freight_terms": "OCEAN FREIGHT PREPAID",
+    "charges": [],
+    "additional_info": {
+        "date_of_issue": "5 SEP 2021",
+        "place_of_issue": "E-BUSINESS INTERNATIONAL",
+        "tax_ids": [],
+        "zip_code": "",
+        "movement_type": "FCL/FCL, CY-CY",
+        "carrier": "NEW GOLDEN SEA SHIPPING PTE. LTD",
+        "signed_by": "MANAGING DIRECTOR",
+        "remarks": ""
+    }
+}

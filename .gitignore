@@ -1,0 +1,17 @@
+# Intermediate files
+paddle_images/
+output/*_rows.txt
+output/combined_rows.txt
+inference_results/
+log_output/
+
+# Duplicate/backup PDFs
+input/mbl_original.pdf
+
+# Python
+__pycache__/
+*.pyc
+.env
+
+# Large model files
+*.pdparams

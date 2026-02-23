@@ -1,0 +1,64 @@
+{
+    "document_type": "non_negotiable_sea_waybill",
+    "waybill_bl_number": "KMTCSHAI340758",
+    "booking_number": "CN04505895",
+    "voyage_number": "/002S",
+    "shipper": {
+        "name": "SHANGHAI YINGHUANG INTERNATIONAL LOGISTICS CO.,LTD",
+        "address": "7TH FLOOR, BUILDING A, 630 LONGCHANG ROAD, YANGPU DISTRICT, SHANGHAI",
+        "phone": "021-61487939"
+    },
+    "consignee": {
+        "name": "HAKOVO PTE LTD",
+        "address": "PSA BUILDING 3, 3 HARBOUR DRIVE, SINGAPORE 117404",
+        "tax_id": "201608305N"
+    },
+    "notify_party": {
+        "name": "HAKOVO PTE LTD",
+        "address": "PSA BUILDING 3, 3 HARBOUR DRIVE, SINGAPORE 117404",
+        "contact": "TAKA.AKAHODANI@HAKOVO.COM"
+    },
+    "vessel_details": {
+        "vessel_name": "YM COOPERATION",
+        "voyage_number": "/002S",
+        "port_of_loading": "SHANGHAI, CHINA",
+        "port_of_discharge": "SINGAPORE",
+        "place_of_receipt": "",
+        "place_of_delivery": "",
+        "freight_paid_at": "",
+        "number_of_originals": "ZERO(0",
+        "on_board_date": "Nov.11,2021"
+    },
+    "containers": [
+        {
+            "container_no": "TXGU6055502",
+            "container_type": "1X40'HC",
+            "seal_no": "CD307430",
+            "packages": "116CARTONS",
+            "description": "WOODEN DOOR FRAME",
+            "gross_weight_kgs": "4700.000",
+            "tare_kgs": "",
+            "cbm": "56.8400",
+            "oversize_note": ""
+        }
+    ],
+    "totals": {
+        "total_containers": "ONE",
+        "total_gross_weight_kgs": "",
+        "total_tare_kgs": "",
+        "total_cbm": ""
+    },
+    "hs_codes": [],
+    "freight_terms": "FREIGHT PREPAID",
+    "charges": [],
+    "additional_info": {
+        "date_of_issue": "Nov.11,2021",
+        "place_of_issue": "SHANGHAI,CHINA",
+        "tax_ids": [],
+        "zip_code": "",
+        "movement_type": "CY-CY",
+        "carrier": "Korea Marine Transport Co., Ltd",
+        "signed_by": "",
+        "remarks": ""
+    }
+}
