@@ -1,102 +1,129 @@
-from paddleocr import PaddleOCR
+import os
+import time
+import zipfile
+import re
 from pathlib import Path
-import json
+from sarvamai import SarvamAI
 
-ocr = PaddleOCR(lang="en", use_angle_cls=False, use_gpu=False)
-
-
-def get_center(bbox):
-    """Get center x, y of a bounding box."""
-    xs = [p[0] for p in bbox]
-    ys = [p[1] for p in bbox]
-    return sum(xs) / 4, sum(ys) / 4
+TIMEOUT_SECONDS = 900
+POLL_INTERVAL   = 10
 
 
-def group_into_rows(words, y_tolerance=18):
-    """
-    Group OCR word detections into rows based on Y coordinate proximity.
-    Returns list of rows, each row is a list of (x, text) tuples sorted left-to-right.
-    """
-    if not words:
-        return []
+def _clean_markdown(text):
+    # Remove base64 image data
+    text = re.sub(r'data:[a-zA-Z]+/[a-zA-Z]+;base64,[A-Za-z0-9+/=]+', '', text)
+    # Remove markdown image tags
+    text = re.sub(r'!\[.*?\]\(.*?\)', '', text)
+    # Remove HTML img tags
+    text = re.sub(r'<img[^>]*>', '', text)
+    # Remove Sarvam's auto-generated italic image descriptions
+    text = re.sub(r'\*[^*]{20,}\*', '', text)
+    # Collapse extra blank lines
+    text = re.sub(r'\n{3,}', '\n\n', text)
+    return text
 
-    # Sort all words by Y center
-    words_sorted = sorted(words, key=lambda w: w[1])  # w = (x, y, text)
 
-    rows = []
-    current_row = [words_sorted[0]]
+def _markdown_to_rows(markdown_text):
+    flat_lines = []
+    structured_rows = []
 
-    for word in words_sorted[1:]:
-        # If this word's Y is close to the current row's average Y, add to row
-        avg_y = sum(w[1] for w in current_row) / len(current_row)
-        if abs(word[1] - avg_y) <= y_tolerance:
-            current_row.append(word)
+    markdown_text = _clean_markdown(markdown_text)
+
+    for line in markdown_text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+
+        flat_lines.append(line)
+
+        if line.startswith("|") and line.endswith("|"):
+            inner = line.replace("|", "").replace("-", "").replace(":", "").replace(" ", "")
+            if not inner:
+                continue
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            structured_rows.append("\t".join(cells))
         else:
-            rows.append(current_row)
-            current_row = [word]
+            structured_rows.append(line)
 
-    if current_row:
-        rows.append(current_row)
-
-    # Sort each row left-to-right by X
-    rows = [sorted(row, key=lambda w: w[0]) for row in rows]
-
-    return rows
+    return flat_lines, structured_rows
 
 
 def run_ocr_on_images(image_dir, output_dir, y_tolerance=12):
     """
-    Run OCR and return both:
-    1. flat_lines: simple list of text strings (for LLM)
-    2. structured_rows: spatially reconstructed rows (for table parsing)
+    Drop-in replacement for the PaddleOCR version.
+    image_dir is ignored — we use the PDF path instead.
+    The PDF path is inferred from image_dir (paddle_images/<stem>).
     """
-    image_dir = Path(image_dir)
+    image_dir  = Path(image_dir)
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    images = sorted(image_dir.glob("*.png"))
+    # Infer the PDF path from the image directory name
+    pdf_stem = image_dir.name
+    pdf_path = image_dir.parent.parent / "input" / f"{pdf_stem}.pdf"
 
-    all_flat_lines = []
-    all_structured_rows = []  # list of row strings with tab separation
+    if not pdf_path.exists():
+        raise FileNotFoundError(f"PDF not found at expected path: {pdf_path}")
 
-    for img_path in images:
-        result = ocr.ocr(str(img_path), cls=False)
+    api_key = os.environ.get("SARVAM_API_KEY")
+    if not api_key:
+        raise EnvironmentError("SARVAM_API_KEY environment variable not set.")
 
-        if not result or not result[0]:
-            continue
+    client = SarvamAI(api_subscription_key=api_key)
 
-        # Collect all words with their center coordinates
-        words = []
-        for line in result[0]:
-            bbox, (text, score) = line
-            text = (text or "").strip()
-            if not text:
-                continue
-            cx, cy = get_center(bbox)
-            words.append((cx, cy, text))
+    print(f"        Submitting to Sarvam Vision: {pdf_path.name}")
 
-        # Group into spatial rows
-        rows = group_into_rows(words, y_tolerance=y_tolerance)
+    job = client.document_intelligence.create_job(language="en-IN", output_format="md")
+    print(f"        Job created: {job.job_id}")
 
-        page_structured = []
-        for row in rows:
-            row_text = "\t".join(w[2] for w in row)
-            page_structured.append(row_text)
+    job.upload_file(str(pdf_path))
+    print(f"        File uploaded")
 
-            # Add full row (not individual words)
-            all_flat_lines.append(row_text)
+    job.start()
+    print(f"        Processing started...")
 
-        all_structured_rows.extend(page_structured)
+    elapsed = 0
+    raw_state = ""
+    while elapsed < TIMEOUT_SECONDS:
+        status    = job.get_status()
+        raw_state = status.job_state or ""
+        state     = raw_state.strip().upper()
 
-        # Save structured rows to file
-        out_file = output_dir / f"{img_path.stem}_rows.txt"
-        out_file.write_text("\n".join(page_structured) + "\n", encoding="utf-8")
+        print(f"        [{elapsed:>3}s] {raw_state}", flush=True)
 
-    # Save combined structured output
-    combined_file = output_dir / "combined_rows.txt"
-    combined_file.write_text("\n".join(all_structured_rows) + "\n", encoding="utf-8")
+        if state == "COMPLETED":
+            print(f"        Job complete ✓ — downloading output...")
+            break
+        if state in ("FAILED", "CANCELLED", "ERROR"):
+            raise RuntimeError(f"Sarvam job ended with state: {raw_state}")
 
-    print(f"        Structured rows: {len(all_structured_rows)}")
-    print(f"        Flat lines: {len(all_flat_lines)}")
+        time.sleep(POLL_INTERVAL)
+        elapsed += POLL_INTERVAL
+    else:
+        raise TimeoutError(f"Job did not complete within {TIMEOUT_SECONDS}s. Last state: {raw_state}")
 
-    return all_flat_lines, all_structured_rows
+    zip_path = output_dir / f"{pdf_stem}_sarvam_output.zip"
+    job.download_output(str(zip_path))
+
+    all_markdown = []
+    with zipfile.ZipFile(zip_path, "r") as zf:
+        for name in sorted(zf.namelist()):
+            if name.endswith(".md"):
+                content = zf.read(name).decode("utf-8", errors="replace")
+                all_markdown.append(content)
+
+    full_markdown = "\n\n".join(all_markdown)
+
+    md_file = output_dir / f"{pdf_stem}_raw.md"
+    md_file.write_text(full_markdown, encoding="utf-8")
+    print(f"        Raw markdown → {md_file.name}")
+
+    flat_lines, structured_rows = _markdown_to_rows(full_markdown)
+
+    rows_file = output_dir / f"{pdf_stem}_rows.txt"
+    rows_file.write_text("\n".join(structured_rows), encoding="utf-8")
+
+    print(f"        Structured rows: {len(structured_rows)}")
+    print(f"        Flat lines: {len(flat_lines)}")
+
+    return flat_lines, structured_rows
