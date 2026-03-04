@@ -3,7 +3,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-def convert_pdf_to_png(pdf_path, output_dir, dpi=200, max_width=1000):
+def convert_pdf_to_png(pdf_path, output_dir, dpi=350, max_width=2800):
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 

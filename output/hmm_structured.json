@@ -1,75 +1,182 @@
 {
-    "document_type": "bill_of_lading",
-    "waybill_bl_number": "QSSG9155926",
-    "booking_number": "QSSG9155926",
-    "voyage_number": "098W",
-    "shipper": {
-        "name": "SHANGHAI WANNIANQING INTERNATIONAL LOGISTICS CO.,LTD",
-        "address": "NO.525 NORTH SICHUAN ROAD HONGKOU DISTRICT,*",
-        "phone": "0086-21-65876766"
+    "document_identity": {
+        "document_type": "Bill of Lading",
+        "document_number": "QSSG9155926",
+        "printed_date": "10-Aug-2020 17:37 (KST)",
+        "copy": true
     },
-    "consignee": {
-        "name": "HAKOVO PTE LTD.",
-        "address": "2ND FLOOR PASIR PANJANG TERMINAL PSA BUILDING 3 3 HARBOUR DRIVE 117404 SINGAPORE",
-        "tax_id": "201608305N"
-    },
-    "notify_party": {
-        "name": "HAULIO PTE LTD",
-        "address": "115A COMMONWEALTH DRIVE #05-01 SINGAPORE 149596",
-        "contact": "JASON TAN-94560302, JASON.TAN@HAULIO.IO"
-    },
-    "vessel_details": {
-        "vessel_name": "HYUNDAI OAKLAND V",
-        "voyage_number": "098W",
-        "port_of_loading": "SHANGHAI",
-        "port_of_discharge": "SINGAPORE",
-        "place_of_receipt": "SHANGHAI",
-        "place_of_delivery": "SINGAPORE",
-        "freight_paid_at": "",
-        "number_of_originals": "THREE(3)",
-        "on_board_date": "AUG.08,2020"
-    },
-    "containers": [
+    "entities": [
         {
-            "container_no": "HMMU6279926",
-            "container_type": "",
-            "seal_no": "192632133",
-            "packages": "",
-            "description": "",
-            "gross_weight_kgs": "",
-            "tare_kgs": "",
-            "cbm": "",
-            "oversize_note": ""
+            "role": "shipper",
+            "name": "SHANGHAI WANNIANQING INTERNATIONAL LOGISTICS CO.,LTD",
+            "full_address": [
+                "ROOM 1012, YUHANG BUILDING,",
+                "NO.525 NORTH SICHUAN",
+                "ROAD HONGKOU DISTRICT,"
+            ],
+            "country": "CHINA",
+            "contact": {
+                "phone": [],
+                "fax": [],
+                "email": [],
+                "tax_id": [],
+                "postal_codes": []
+            }
         },
         {
-            "container_no": "KOCU4360486",
-            "container_type": "",
-            "seal_no": "192632096",
-            "packages": "",
-            "description": "",
-            "gross_weight_kgs": "",
-            "tare_kgs": "",
-            "cbm": "",
-            "oversize_note": ""
+            "role": "consignee",
+            "name": "HAKOVO PTE LTD",
+            "full_address": [
+                "2ND FLOOR PASIR PANJANG",
+                "TERMINAL PSA BUILDING 3",
+                "3 HARBOUR DRIVE 117404",
+                "SINGAPORE"
+            ],
+            "country": "SINGAPORE",
+            "contact": {
+                "phone": [
+                    "+65 96607117"
+                ],
+                "fax": [],
+                "email": [],
+                "tax_id": [
+                    "201608305N"
+                ],
+                "postal_codes": []
+            }
+        },
+        {
+            "role": "notify party",
+            "name": "HAULIO PTE LTD",
+            "full_address": [
+                "115A COMMONWEALTH DRIVE",
+                "#05-01 SINGAPORE 149596"
+            ],
+            "country": "SINGAPORE",
+            "contact": {
+                "phone": [
+                    "94560302"
+                ],
+                "fax": [],
+                "email": [
+                    "JASON.TAN@HAULIO.IO"
+                ],
+                "tax_id": [],
+                "postal_codes": []
+            }
+        },
+        {
+            "role": "forwarding agent",
+            "name": "SEAWIN SHIPPING LTD",
+            "full_address": [],
+            "country": "",
+            "contact": {
+                "phone": [],
+                "fax": [],
+                "email": [],
+                "tax_id": [],
+                "postal_codes": []
+            }
+        },
+        {
+            "role": "carrier",
+            "name": "HMM CO., LTD.",
+            "full_address": [],
+            "country": "",
+            "contact": {
+                "phone": [],
+                "fax": [],
+                "email": [],
+                "tax_id": [],
+                "postal_codes": []
+            }
+        },
+        {
+            "role": "carrier agent",
+            "name": "HYUNDAI MERCHANT MARINE(SINGAPORE) PTE I",
+            "full_address": [
+                "7 TEMASEK BOULEVARD#41-01",
+                "SUNTEC CITY",
+                "TOWER ONE SINGAPORE 038987"
+            ],
+            "country": "SINGAPORE",
+            "contact": {
+                "phone": [
+                    "65-6339-9844"
+                ],
+                "fax": [],
+                "email": [],
+                "tax_id": [],
+                "postal_codes": []
+            }
         }
     ],
-    "totals": {
-        "total_containers": "13",
-        "total_gross_weight_kgs": "17,450.0000",
-        "total_tare_kgs": "",
-        "total_cbm": "80.0400"
+    "transport_details": {
+        "pre_carriage_by": "SHANGHAI",
+        "place_of_receipt": "SHANGHAI",
+        "port_of_discharge": "SINGAPORE",
+        "ocean_vessel_voyage_flag": "HYUNDAI OAKLAND V 098W",
+        "port_of_loading": "SHANGHAI",
+        "place_of_delivery": "SINGAPORE",
+        "onward_inland_routing": "",
+        "movement_type": "CY / CY"
     },
-    "hs_codes": [],
-    "freight_terms": "FREIGHT AS ARRANGED",
-    "charges": [],
-    "additional_info": {
-        "date_of_issue": "10-Aug-2020",
-        "place_of_issue": "SHANGHAI,CHINA",
-        "tax_ids": [],
-        "zip_code": "",
-        "movement_type": "",
-        "carrier": "HMM",
-        "signed_by": "",
-        "remarks": ""
-    }
+    "cargo": [
+        {
+            "container_number": "",
+            "container_type": "",
+            "seal_number": "",
+            "package_count": "13",
+            "package_type": "",
+            "goods_description": [
+                "METAL CLEAN ROOM PANEI",
+                "ALUMINUM EXTRUSION"
+            ],
+            "gross_weight": "17,450.0000",
+            "tare_weight": "",
+            "measurement_cbm": "80.0400",
+            "dangerous_goods": {
+                "un_number": "",
+                "imo_class": "",
+                "packing_group": ""
+            },
+            "hs_codes": [],
+            "marks_and_numbers": "",
+            "oversize_details": ""
+        }
+    ],
+    "financial_information": {
+        "freight_terms": "FREIGHT AS ARRANGED",
+        "freight_status": "prepaid",
+        "declared_value": "",
+        "charges": [],
+        "total_amounts": "",
+        "payment_instructions": ""
+    },
+    "regulatory_and_legal": {
+        "governing_law": "",
+        "arbitration_details": "",
+        "limitation_clauses": "",
+        "clause_paramount": "",
+        "special_clauses": [],
+        "full_terms_text": [
+            "the ship shall in any e or become liable for any loss or dam:",
+            "per customary freight unit or the equivalent of that sum in other currency, unless the nature and value of such goods have",
+            "been declared by the shipper before shipment and inserted in the Bill of Lading and additional freight has been paid as",
+            "equired. This de"
+        ]
+    },
+    "references": {
+        "booking_number": "QSSG9155926",
+        "bill_of_lading_number": "QSSG9155926"
+    },
+    "additional_information": {
+        "shipper_load_count_seal": "SHIPPER'S LOAD, COUNT & SEAL",
+        "cy_cy": "CY / CY",
+        "n_m": "N/M",
+        "on_board_date": "AUG. 08,2020",
+        "number_of_original_b_l": "THREE(3)",
+        "printed_via": "www.hmm21.com"
+    },
+    "cargo_items": []
 }

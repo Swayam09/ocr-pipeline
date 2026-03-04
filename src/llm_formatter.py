@@ -5,120 +5,175 @@ from groq import Groq
 
 client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
 
-SCHEMA = """{
-  "document_type": "sea_waybill | bill_of_lading | debit_note",
-  "waybill_bl_number": "",
-  "booking_number": "",
-  "voyage_number": "",
-  "shipper": { "name": "", "address": "", "phone": "" },
-  "consignee": { "name": "", "address": "", "tax_id": "" },
-  "notify_party": { "name": "", "address": "", "contact": "" },
-  "vessel_details": {
-    "vessel_name": "",
-    "voyage_number": "",
-    "port_of_loading": "",
-    "port_of_discharge": "",
-    "place_of_receipt": "",
-    "place_of_delivery": "",
-    "freight_paid_at": "",
-    "number_of_originals": "",
-    "on_board_date": ""
-  },
-  "containers": [
-    {
-      "container_no": "",
-      "container_type": "",
-      "seal_no": "",
-      "packages": "",
-      "description": "",
-      "gross_weight_kgs": "",
-      "tare_kgs": "",
-      "cbm": "",
-      "oversize_note": ""
-    }
-  ],
-  "totals": {
-    "total_containers": "",
-    "total_gross_weight_kgs": "",
-    "total_tare_kgs": "",
-    "total_cbm": ""
-  },
-  "hs_codes": [],
-  "freight_terms": "",
-  "charges": [
-    {
-      "description": "",
-      "quantity": "",
-      "rate": "",
-      "currency": "",
-      "roe": "",
-      "total_usd": "",
-      "total_sgd": ""
-    }
-  ],
-  "additional_info": {
-    "date_of_issue": "",
-    "place_of_issue": "",
-    "tax_ids": [],
-    "zip_code": "",
-    "movement_type": "",
-    "carrier": "",
-    "signed_by": "",
-    "remarks": ""
-  }
-}"""
+# ───────────────────────────────────────────────
+# UNIVERSAL DOCUMENT PROMPT (Improved)
+# ───────────────────────────────────────────────
 
+PROMPT = """
+You are a professional multi-format document intelligence system.
+
+You MUST extract every piece of information visible in the document.
+If unsure where something belongs, include it under "additional_information".
+Never omit text.
+
+The document may be:
+- Bill of Lading
+- Sea Waybill
+- Combined Transport BL
+- Freight Invoice
+- Debit Note
+- Cargo Manifest
+- Or similar logistics/transport document
+
+Do NOT assume fixed fields.
+Only extract what actually exists in the document.
+
+══════════════════════════════════════
+GLOBAL RULES
+══════════════════════════════════════
+
+1. Extract every meaningful piece of information.
+2. Preserve numeric precision exactly as written.
+3. Do NOT invent fields not present in the document.
+4. If a section does not exist, return {} or [].
+5. Merge multi-page continuation logically.
+6. Container number pattern: 4 letters + 7 digits.
+7. Normalize HS codes:
+   73083000 → 7308.30
+   44182000 → 4418.20
+
+══════════════════════════════════════
+ENTITY EXTRACTION
+══════════════════════════════════════
+
+Extract ALL parties:
+shipper, consignee, notify party, carrier,
+carrier agent, forwarding agent, payer,
+signed by, issued by, government entities.
+
+Each entity must contain:
+- role
+- name
+- full address (array of lines)
+- country (if deducible)
+- contact:
+    phone (array)
+    fax (array)
+    email (array)
+    tax_id (array)
+    postal_codes (array)
+
+══════════════════════════════════════
+CARGO EXTRACTION
+══════════════════════════════════════
+
+Extract every cargo row or container row.
+
+For each cargo item extract:
+- container_number
+- container_type
+- seal_number
+- package_count
+- package_type
+- goods_description (multi-line preserved)
+- gross_weight
+- tare_weight
+- measurement_cbm
+- dangerous_goods:
+    un_number
+    imo_class
+    packing_group
+- hs_codes (array)
+- marks_and_numbers
+- oversize_details
+
+If no containers exist but goods rows exist,
+still populate cargo_items.
+
+══════════════════════════════════════
+LEGAL & CLAUSES
+══════════════════════════════════════
+
+Do NOT ignore legal pages.
+
+Extract:
+- governing_law
+- arbitration_details
+- limitation_clauses
+- clause_paramount
+- special_clauses (array)
+- full_terms_text (condensed but complete)
+
+══════════════════════════════════════
+FINANCIAL
+══════════════════════════════════════
+
+Extract:
+- freight_terms
+- freight_status (prepaid/collect)
+- declared_value
+- charges (array)
+- total_amounts
+- payment_instructions
+
+══════════════════════════════════════
+OUTPUT FORMAT
+══════════════════════════════════════
+
+Return RAW JSON ONLY.
+No markdown.
+No explanation.
+No code blocks.
+
+Organize the output logically into major sections such as:
+- document_identity
+- entities
+- transport_details
+- cargo
+- financial_information
+- regulatory_and_legal
+- references
+- additional_information
+
+Create nested objects as needed.
+Do NOT hardcode empty fields unnecessarily.
+
+══════════════════════════════════════
+DOCUMENT DATA — STRUCTURED TEXT
+══════════════════════════════════════
+{structured_text}
+
+══════════════════════════════════════
+DOCUMENT DATA — FLAT TEXT
+══════════════════════════════════════
+{flat_text}
+
+JSON:
+"""
+
+
+# ───────────────────────────────────────────────
+# MAIN FUNCTION
+# ───────────────────────────────────────────────
 
 def format_with_llm(flat_lines, structured_rows):
     structured_text = "\n".join(structured_rows)
     flat_text = "\n".join(flat_lines)
 
-    prompt = f"""You are an expert shipping document parser.
+    # Add document statistics context
+    context_info = f"""
+Document statistics:
+Total structured rows: {len(structured_rows)}
+Total flat lines: {len(flat_lines)}
+"""
 
-Below are two representations of the same document extracted via OCR:
+    prompt = (
+        PROMPT
+        .replace("{structured_text}", structured_text)
+        .replace("{flat_text}", flat_text)
+    )
 
-1. STRUCTURED ROWS (columns preserved with tab separation - USE THIS PRIMARILY):
-Each line represents one horizontal row from the document. Columns are separated by TAB characters.
-Container rows look like: TLLU4351463\t1 x 40HC\t12 PALLETS\t7033.200\t3700\t21.660
-
-2. FLAT TEXT (fallback reference): all text in reading order.
-
-═══════════════════════════════════════════
-CONTAINER TABLE RULES
-═══════════════════════════════════════════
-In structured rows, find lines with a container number (4 uppercase letters + 7 digits).
-Columns on that row IN ORDER: Container No | Type (e.g. 1x40HC) | Packages | Gross Weight KGS | Tare KGS | CBM
-
-Seal number is on a nearby row starting with "SEAL".
-
-Value rules:
-- gross_weight_kgs: large decimal e.g. 7033.200
-- tare_kgs: whole number e.g. 3700, 3840 (NO decimal point)
-- cbm: small decimal e.g. 21.660 (always less than 300)
-
-NEVER assign a small decimal to tare_kgs.
-NEVER create a container entry without a valid container number (4 letters + 7 digits).
-
-═══════════════════════════════════════════
-OTHER RULES
-═══════════════════════════════════════════
-- Output raw JSON only. No markdown, no explanation, no code blocks.
-- For debit notes: extract every charge row into charges array
-- freight_terms: FREIGHT PREPAID / OCEAN FREIGHT PREPAID / FREIGHT COLLECT / FREIGHT AS ARRANGED
-- movement_type: FCL/FCL, LCL/LCL, CY-CY, CY/CY
-- hs_codes: format XXXX.XX
-- Empty fields: "" for strings, [] for arrays
-
-SCHEMA:
-{SCHEMA}
-
-STRUCTURED ROWS:
-{structured_text}
-
-FLAT TEXT:
-{flat_text}
-
-JSON output:"""
+    prompt = context_info + "\n" + prompt
 
     response = client.chat.completions.create(
         model="llama-3.3-70b-versatile",
@@ -128,8 +183,11 @@ JSON output:"""
     )
 
     content = response.choices[0].message.content.strip()
+
+    # Remove accidental markdown
     content = content.replace("```json", "").replace("```", "").strip()
 
+    # Try parsing safely
     try:
         parsed = json.loads(content)
     except json.JSONDecodeError:
@@ -143,42 +201,75 @@ JSON output:"""
         else:
             return {"error": "Could not parse LLM output", "raw_output": content}
 
-    # ── Post-processing safety net ─────────────────────────────────────────
-    container_pat = re.compile(r'^[A-Z]{4}\d{7}$')
+    # ───────────────────────────────────────────────
+    # POST-PROCESSING SAFETY NET
+    # ───────────────────────────────────────────────
 
-    # 1. Remove phantom containers
-    parsed["containers"] = [
-        c for c in parsed.get("containers", [])
-        if container_pat.match(str(c.get("container_no", "")))
-    ]
+    # 1️⃣ Validate container numbers
+    container_pattern = re.compile(r'^[A-Z]{4}\d{7}$')
 
-    # 2. Fix tare/cbm swap
-    for c in parsed["containers"]:
-        tare = str(c.get("tare_kgs", "")).replace(",", "")
-        cbm  = str(c.get("cbm", "")).replace(",", "")
-        tare_is_small_decimal = re.match(r'^\d{1,3}\.\d+$', tare)
-        cbm_is_integer = re.match(r'^\d{3,5}$', cbm)
-        if tare_is_small_decimal:
-            if cbm_is_integer:
-                c["tare_kgs"], c["cbm"] = cbm, tare
-            elif not cbm:
-                c["cbm"] = tare
-                c["tare_kgs"] = ""
+    cargo_items = parsed.get("cargo_items", [])
+    if isinstance(cargo_items, list):
+        cleaned = []
+        for item in cargo_items:
+            cno = str(item.get("container_number", "")).strip()
+            if not cno or container_pattern.match(cno):
+                cleaned.append(item)
+        parsed["cargo_items"] = cleaned
 
-    # 3. Freight terms fallback
-    if not parsed.get("freight_terms"):
-        full = "\n".join(flat_lines).upper()
-        for term in ["OCEAN FREIGHT PREPAID", "FREIGHT PREPAID", "FREIGHT COLLECT", "FREIGHT AS ARRANGED"]:
-            if term in full:
-                parsed["freight_terms"] = term
+    # 2️⃣ Normalize HS codes
+    for item in parsed.get("cargo_items", []):
+        normalized = []
+        for hs in item.get("hs_codes", []):
+            hs = str(hs).replace(" ", "")
+            if re.match(r'^\d{8}$', hs):
+                hs = hs[:4] + "." + hs[4:6]
+            elif re.match(r'^\d{4}\.\d{4}$', hs):
+                hs = hs[:7]
+            normalized.append(hs)
+        item["hs_codes"] = normalized
+
+    # 3️⃣ Freight term fallback
+    financial = parsed.get("financial_information", {})
+    full_text = "\n".join(flat_lines).upper()
+
+    if not financial.get("freight_status"):
+        for term in [
+            "FREIGHT PREPAID",
+            "FREIGHT COLLECT",
+            "FREIGHT PREPAID AS ARRANGED",
+            "FREIGHT AS ARRANGED",
+            "OCEAN FREIGHT PREPAID"
+        ]:
+            if term in full_text:
+                financial["freight_status"] = term
                 break
 
-    # 4. Movement type fallback
-    if not parsed.get("additional_info", {}).get("movement_type"):
-        full = "\n".join(flat_lines).upper()
-        for term in ["FCL/FCL", "LCL/LCL", "CY/CY", "CY-CY"]:
-            if term in full:
-                parsed["additional_info"]["movement_type"] = term
+    # 4️⃣ Movement type fallback
+    transport = parsed.get("transport_details", {})
+    if not transport.get("movement_type"):
+        for term in [
+            "FCL/FCL",
+            "FCL / FCL",
+            "LCL/LCL",
+            "CY-CY",
+            "CY / CY",
+            "CY - CY"
+        ]:
+            if term in full_text:
+                transport["movement_type"] = term
                 break
+
+    # 5️⃣ Ensure required top-level keys exist
+    for key in [
+        "document_identity",
+        "entities",
+        "transport_details",
+        "financial_information",
+        "regulatory_and_legal",
+        "additional_information"
+    ]:
+        if key not in parsed:
+            parsed[key] = [] if key == "entities" else {}
 
     return parsed

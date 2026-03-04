@@ -1,147 +1,308 @@
 {
-    "document_type": "sea_waybill",
-    "waybill_bl_number": "CGP0237241",
-    "booking_number": "",
-    "voyage_number": "OIZAIS1NC",
-    "shipper": {
-        "name": "SHIMIZU CORPORATION",
-        "address": "2-16-1 KYOBASHI.CHUO-KU,TOKYO",
-        "phone": "+81-3-3561-1111"
+    "document_identity": {
+        "waybill_number": "CGP0237241",
+        "voyage_number": "0IZAIS1NC",
+        "issue_date": "08 FEB 2022",
+        "issue_place": "OSAKA"
     },
-    "consignee": {
-        "name": "THE GOVERNMENT OF THE REPUBLIC OF THE PHILIPPINES",
-        "address": "2ND STREET PORT AREA, MANILA, PHILIPPINES",
-        "tax_id": "134-826-363-000"
-    },
-    "notify_party": {
-        "name": "SHIMIZU-ULTICON-TAKENAKA JV",
-        "address": "SHOPPES AT WOODLANE, UNIT 4A, 2ND FLOOR DIVERSION ROAD, BRGY. MA-A, TALOMO DISTRICT, DAVAO CITY 8000",
-        "contact": "MR. NODA HIDEKI TEL: +63-917-834-3396 MS. PIASTRO TRINIDAD JANINE TEL: +63-917-854-8645"
-    },
-    "vessel_details": {
-        "vessel_name": "SPIL NIKEN",
-        "voyage_number": "OIZAIS1NC",
-        "port_of_loading": "YOKOHAMA - KANAGAWA",
-        "port_of_discharge": "DAVAO - MINDANAO",
-        "place_of_receipt": "OSAKA",
-        "place_of_delivery": "",
-        "freight_paid_at": "",
-        "number_of_originals": "ZERO (0)",
-        "on_board_date": "08-FEB-2022"
-    },
-    "containers": [
+    "entities": [
         {
-            "container_no": "TLLU4351463",
-            "container_type": "1x 40HC",
-            "seal_no": "C2207671",
-            "packages": "12 PALLETS",
-            "description": "",
-            "gross_weight_kgs": "7033.200",
-            "tare_kgs": "3700",
-            "cbm": "21.660",
-            "oversize_note": ""
+            "role": "shipper",
+            "name": "SHIMIZU CORPORATION",
+            "full_address": [
+                "2-16-1 KYOBASHI, CHUO-KU, TOKYO",
+                "104-8370"
+            ],
+            "country": "JAPAN",
+            "contact": {
+                "phone": [
+                    "+81-3-3561-1111"
+                ],
+                "fax": [],
+                "email": [],
+                "tax_id": [],
+                "postal_codes": [
+                    "104-8370"
+                ]
+            }
         },
         {
-            "container_no": "TCLU1810405",
-            "container_type": "1x 40HC",
-            "seal_no": "C2207674",
-            "packages": "5 PACKAGES",
-            "description": "",
-            "gross_weight_kgs": "7241.600",
-            "tare_kgs": "3840",
-            "cbm": "32.815",
-            "oversize_note": ""
+            "role": "consignee",
+            "name": "THE GOVERNMENT OF THE REPUBLIC OF THE PHILIPPINES",
+            "full_address": [
+                "THROUGH THE DEPARTMENT OF PUBLIC WORKS AND HIGHWAYS (DPWH)",
+                "ADDRESS: 2ND STREET PORT AREA",
+                "MANILA, PHILIPPINES"
+            ],
+            "country": "PHILIPPINES",
+            "contact": {
+                "phone": [],
+                "fax": [],
+                "email": [],
+                "tax_id": [
+                    "134-826-363-000"
+                ],
+                "postal_codes": [
+                    "1018"
+                ]
+            }
         },
         {
-            "container_no": "CMAU7269974",
-            "container_type": "1x40HC",
-            "seal_no": "C2199847",
-            "packages": "3 CASES",
-            "description": "",
-            "gross_weight_kgs": "4650.000",
-            "tare_kgs": "3300",
-            "cbm": "44.182",
-            "oversize_note": ""
+            "role": "notify_party",
+            "name": "SHIMIZU-ULTICON-TAKENAKA JV",
+            "full_address": [
+                "SHOPPES AT WOODLANE, UNIT 4A, 2ND",
+                "FLOOR DIVERSION ROAD, BRGY. MA-A,",
+                "TALOMO DISTRICT, DAVAO CITY 8000"
+            ],
+            "country": "PHILIPPINES",
+            "contact": {
+                "phone": [
+                    "+63-917-834-3396",
+                    "+63-917-854-8645"
+                ],
+                "fax": [],
+                "email": [],
+                "tax_id": [
+                    "766-142-825-000"
+                ],
+                "postal_codes": []
+            }
         },
         {
-            "container_no": "CMAU6685107",
-            "container_type": "1x40HC",
-            "seal_no": "C2199851",
-            "packages": "3 CASES",
-            "description": "",
-            "gross_weight_kgs": "4260.000",
-            "tare_kgs": "3700",
-            "cbm": "35.736",
-            "oversize_note": ""
+            "role": "carrier",
+            "name": "CMA CGM Asia Shipping Pte. Ltd.",
+            "full_address": [
+                "Head Office: #14-01 The Metropolis, Tower 1",
+                "9 North Buona Vista Drive, Singapore 138588"
+            ],
+            "country": "SINGAPORE",
+            "contact": {
+                "phone": [
+                    "(65) 6278 9000"
+                ],
+                "fax": [
+                    "(65) 6278 4900"
+                ],
+                "email": [],
+                "tax_id": [],
+                "postal_codes": [
+                    "138588"
+                ]
+            }
         },
         {
-            "container_no": "BSIU9280893",
-            "container_type": "1x 40HC",
-            "seal_no": "C2199849",
-            "packages": "4 CASES",
-            "description": "",
-            "gross_weight_kgs": "5130.000",
-            "tare_kgs": "3880",
-            "cbm": "44.322",
-            "oversize_note": ""
-        },
-        {
-            "container_no": "TLLU1237591",
-            "container_type": "1x200T",
-            "seal_no": "C2207698",
-            "packages": "2 PACKAGES",
-            "description": "",
-            "gross_weight_kgs": "4900.000",
-            "tare_kgs": "2160",
-            "cbm": "17.116",
-            "oversize_note": "Oversize - Height: 40 CM"
+            "role": "carrier_agent",
+            "name": "CMA-CGM (JAPAN) K.K",
+            "full_address": [],
+            "country": "JAPAN",
+            "contact": {
+                "phone": [],
+                "fax": [],
+                "email": [],
+                "tax_id": [],
+                "postal_codes": []
+            }
         }
     ],
-    "totals": {
-        "total_containers": "6",
-        "total_gross_weight_kgs": "33214.800",
-        "total_tare_kgs": "20580",
-        "total_cbm": "195.831"
+    "transport_details": {
+        "pre_carriage_by": "OSAKA",
+        "place_of_receipt": "ZERO (0)",
+        "freight_to_be_paid_at": "",
+        "number_of_original_waybills": "",
+        "vessel": "SPIL NIKEN",
+        "port_of_loading": "YOKOHAMA - KANAGAWA",
+        "port_of_discharge": "DAVAO - MINDANAO",
+        "final_place_of_delivery": "",
+        "movement_type": "FCL/FCL"
     },
-    "hs_codes": [
-        "3917.39",
-        "3926.90",
-        "4009.22",
-        "4009.32",
-        "5607.50",
-        "6305.33",
-        "7314.31",
-        "7326.90",
-        "8207.19",
-        "8207.50",
-        "8413.60",
-        "8414.40",
-        "8423.30",
-        "8424.30",
-        "8425.19",
-        "8425.31",
-        "8428.33",
-        "8430.49",
-        "8467.21",
-        "8474.31",
-        "8502.11",
-        "8502.20",
-        "8537.10",
-        "8544.42"
+    "cargo": [
+        {
+            "container_number": "TLLU4351463",
+            "container_type": "4OHC",
+            "seal_number": "C2207671",
+            "package_count": "12",
+            "package_type": "PALLETS",
+            "goods_description": "PROJECT DAVAO CITY BYPASS CONSTRUCTION PROJECT, PACKAGE I-1 STA. 12+800 TO STA. 23+500 CP-OO11 EQUIPMENT FOR SLOPE PROTECTION WORK 1LS CP-OO12 WALL CRIBBING 1LS",
+            "gross_weight": 7033.2,
+            "tare_weight": 3700,
+            "measurement_cbm": 21.66,
+            "dangerous_goods": {
+                "un_number": "",
+                "imo_class": "",
+                "packing_group": ""
+            },
+            "hs_codes": [
+                "3917.39",
+                "3926.90",
+                "4009.22",
+                "4009.32",
+                "5607.50",
+                "6305.33",
+                "7314.31",
+                "7326.90",
+                "8207.19",
+                "8207.50",
+                "8413.60"
+            ],
+            "marks_and_numbers": "",
+            "oversize_details": ""
+        },
+        {
+            "container_number": "TCLU1810405",
+            "container_type": "40HC",
+            "seal_number": "C2207674",
+            "package_count": "5",
+            "package_type": "PACKAGE(S)",
+            "goods_description": "",
+            "gross_weight": 7241.6,
+            "tare_weight": 3840,
+            "measurement_cbm": 32.815,
+            "dangerous_goods": {
+                "un_number": "",
+                "imo_class": "",
+                "packing_group": ""
+            },
+            "hs_codes": [],
+            "marks_and_numbers": "",
+            "oversize_details": ""
+        },
+        {
+            "container_number": "CMAU7269974",
+            "container_type": "40HC",
+            "seal_number": "C2199847",
+            "package_count": "",
+            "package_type": "CASES",
+            "goods_description": "",
+            "gross_weight": 4650,
+            "tare_weight": 3300,
+            "measurement_cbm": 44.182,
+            "dangerous_goods": {
+                "un_number": "",
+                "imo_class": "",
+                "packing_group": ""
+            },
+            "hs_codes": [],
+            "marks_and_numbers": "",
+            "oversize_details": ""
+        },
+        {
+            "container_number": "CMAU6685107",
+            "container_type": "40HC",
+            "seal_number": "C2199851",
+            "package_count": "",
+            "package_type": "CASES",
+            "goods_description": "",
+            "gross_weight": 4260,
+            "tare_weight": 3700,
+            "measurement_cbm": 35.736,
+            "dangerous_goods": {
+                "un_number": "",
+                "imo_class": "",
+                "packing_group": ""
+            },
+            "hs_codes": [],
+            "marks_and_numbers": "",
+            "oversize_details": ""
+        },
+        {
+            "container_number": "BSIU9280893",
+            "container_type": "4OHC",
+            "seal_number": "C2199849",
+            "package_count": "",
+            "package_type": "CASES",
+            "goods_description": "",
+            "gross_weight": 5130,
+            "tare_weight": 3880,
+            "measurement_cbm": 44.322,
+            "dangerous_goods": {
+                "un_number": "",
+                "imo_class": "",
+                "packing_group": ""
+            },
+            "hs_codes": [],
+            "marks_and_numbers": "",
+            "oversize_details": ""
+        },
+        {
+            "container_number": "NO MARK",
+            "container_type": "",
+            "seal_number": "",
+            "package_count": "29",
+            "package_type": "PACKAGE = 14 PALLET & 10 CASE & 5 BARE",
+            "goods_description": "PROJECT DAVAO CITY BYPASS CONSTRUCTION PROJECT, PACKAGE I-1 STA. 12+800 TO STA. 23+500 CP-OO11 EQUIPMENT FOR SLOPE PROTECTION WORK 1LS CP-OO12 WALL CRIBBING 1LS",
+            "gross_weight": 0,
+            "tare_weight": 0,
+            "measurement_cbm": 0,
+            "dangerous_goods": {
+                "un_number": "",
+                "imo_class": "",
+                "packing_group": ""
+            },
+            "hs_codes": [
+                "3917.39",
+                "3926.90",
+                "4009.22",
+                "4009.32",
+                "5607.50",
+                "6305.33",
+                "7314.31",
+                "7326.90",
+                "8207.19",
+                "8207.50",
+                "8413.60"
+            ],
+            "marks_and_numbers": "",
+            "oversize_details": ""
+        },
+        {
+            "container_number": "TLLU1237591",
+            "container_type": "200T",
+            "seal_number": "C2207698",
+            "package_count": "2",
+            "package_type": "PACKAGE(S)",
+            "goods_description": "",
+            "gross_weight": 4900,
+            "tare_weight": 2160,
+            "measurement_cbm": 17.116,
+            "dangerous_goods": {
+                "un_number": "",
+                "imo_class": "",
+                "packing_group": ""
+            },
+            "hs_codes": [],
+            "marks_and_numbers": "",
+            "oversize_details": "Oversize - Height: 40 CM"
+        }
     ],
-    "freight_terms": "FREIGHT PREPAID AS ARRANGED",
-    "charges": [],
-    "additional_info": {
-        "date_of_issue": "08 FEB2022",
-        "place_of_issue": "OSAKA",
-        "tax_ids": [
-            "134-826-363-000",
-            "766-142-825-000"
+    "financial_information": {
+        "freight_terms": "FREIGHT PREPAID AS ARRANGED",
+        "freight_status": "FREIGHT PREPAID",
+        "declared_value": "",
+        "charges": [],
+        "total_amounts": {
+            "total_weight": 33214.8,
+            "total_measurement_cbm": 195.831
+        },
+        "payment_instructions": ""
+    },
+    "regulatory_and_legal": {
+        "governing_law": "SINGAPORE LAW",
+        "arbitration_details": "",
+        "limitation_clauses": "",
+        "clause_paramount": "",
+        "special_clauses": [
+            "The Merchant warrants that the particulars relating to the Goods have been checked and that such particulars are adequate and correct.",
+            "This Waybil is governed by the Terms and Conditions available on the CNC website (www.cnc-line.com) and irrevocable consent to the carriage of the goods on the deck of any vessel"
         ],
-        "zip_code": "1018",
-        "movement_type": "FCL/FCL",
-        "carrier": "CMA CGM Asia Shipping Pte. Ltd.",
-        "signed_by": "",
-        "remarks": ""
-    }
+        "full_terms_text": "The terms of the Carrier's Bil of Lading and Applicable Tariff are incorporated herein."
+    },
+    "references": {
+        "waybill_number": "CGP0237241",
+        "voyage_number": "0IZAIS1NC"
+    },
+    "additional_information": {
+        "shipper_declared_value": "SUBJECT TO EXTRA FREIGHT AS PER TARIFF AND THE CARRIER'S B/L TERMS & CONDITIONS"
+    },
+    "cargo_items": []
 }

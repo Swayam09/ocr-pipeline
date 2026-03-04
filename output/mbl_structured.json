@@ -1,67 +1,164 @@
 {
-    "document_type": "sea_waybill",
-    "waybill_bl_number": "COAU7882871910",
-    "booking_number": "7882871910",
-    "voyage_number": "078S",
-    "shipper": {
-        "name": "SHANGHAI YINGHUANG INTERNATIONAL LOGISTICS CO.,LTD",
-        "address": "7TH FLOOR, BUILDING A, LONGCHANG ROAD,YANGPU DISTRICT, SHANGHAI",
-        "phone": ""
+    "document_identity": {
+        "document_type": "Sea Waybill",
+        "document_number": "COAU7882871910",
+        "issue_date": "5 SEP 2021",
+        "issue_place": "E-BUSINESS INTERNATIONAL",
+        "vessel": "COSCO COLOMBO",
+        "voyage": "078S"
     },
-    "consignee": {
-        "name": "HAKOVO PTE LTD",
-        "address": "PSA BUILDING 3, 3 HARBOUR DRIVE, SINGAPORE 117404",
-        "tax_id": "201608305N"
-    },
-    "notify_party": {
-        "name": "SAME AS CONSIGNEE",
-        "address": "",
-        "contact": ""
-    },
-    "vessel_details": {
-        "vessel_name": "COSCO COLOMBO",
-        "voyage_number": "078S",
-        "port_of_loading": "SHANGHAI, CHINA",
+    "entities": [
+        {
+            "role": "shipper",
+            "name": "SHANGHAI YINGHUANG INTERNATIONAL LOGISTICS CO.,LTD",
+            "address": [
+                "7TH FLOOR, BUILDING A,",
+                "LONGCHANG ROAD, YANGPU",
+                "DISTRICT, :",
+                "SHANGHAI"
+            ],
+            "country": "CHINA",
+            "contact": {
+                "phone": [
+                    "021-61487939"
+                ],
+                "fax": [],
+                "email": [],
+                "tax_id": [],
+                "postal_codes": []
+            }
+        },
+        {
+            "role": "consignee",
+            "name": "HAKOVO PTE LTD",
+            "address": [
+                "PSA BUILDING 3",
+                "3_HARBOUR DRIVE",
+                "SINGAPORE 117404"
+            ],
+            "country": "SINGAPORE",
+            "contact": {
+                "phone": [],
+                "fax": [],
+                "email": [
+                    "TAKA.AKAHODANI@HAKOVO.COM"
+                ],
+                "tax_id": [
+                    "201608305N"
+                ],
+                "postal_codes": []
+            }
+        },
+        {
+            "role": "notify party",
+            "name": "SAME AS CONSIGNEE",
+            "address": [],
+            "country": "",
+            "contact": {
+                "phone": [],
+                "fax": [],
+                "email": [],
+                "tax_id": [],
+                "postal_codes": []
+            }
+        },
+        {
+            "role": "carrier",
+            "name": "NEW GOLDEN SEA SHIPPING PTE. LTD.",
+            "address": [],
+            "country": "",
+            "contact": {
+                "phone": [
+                    "+65 68128288"
+                ],
+                "fax": [],
+                "email": [],
+                "tax_id": [],
+                "postal_codes": []
+            }
+        },
+        {
+            "role": "carrier agent",
+            "name": "COSCO SHIPPING LINES (S) PTE LTD",
+            "address": [
+                "16, RAFFLES QUAY",
+                "# 36-01 HONG~LEONG BUILDING",
+                "SINGAPORE 048581"
+            ],
+            "country": "SINGAPORE",
+            "contact": {
+                "phone": [
+                    "(65)62261900"
+                ],
+                "fax": [
+                    "(65)62385325"
+                ],
+                "email": [],
+                "tax_id": [],
+                "postal_codes": []
+            }
+        }
+    ],
+    "transport_details": {
+        "port_of_loading": "SHANGHAI",
         "port_of_discharge": "SINGAPORE",
         "place_of_receipt": "SHANGHAI, CHINA",
         "place_of_delivery": "SINGAPORE",
-        "freight_paid_at": "",
-        "number_of_originals": "",
-        "on_board_date": "5 SEP 2021"
+        "type_of_movement": "FCL / FCL",
+        "container_type": "40HQ",
+        "movement_type": "FCL/FCL"
     },
-    "containers": [
+    "cargo": [
         {
-            "container_no": "GCXU5476224",
+            "container_number": "GCXU5476224",
             "container_type": "40HQ",
-            "seal_no": "CN342540",
-            "packages": "112",
-            "description": "STEEL DOOR 13 SETS, CARTONS WOODEN DOOR 66SETS",
-            "gross_weight_kgs": "3386.000",
-            "tare_kgs": "",
-            "cbm": "24.1100",
-            "oversize_note": ""
+            "seal_number": "cn342540",
+            "package_count": 112,
+            "package_type": "CARTONS",
+            "goods_description": [
+                "STEEL DOOR 13 SETS",
+                "WOODEN DOOR 66SETS"
+            ],
+            "gross_weight": 3386.0,
+            "tare_weight": null,
+            "measurement_cbm": 24.11,
+            "dangerous_goods": {
+                "un_number": null,
+                "imo_class": null,
+                "packing_group": null
+            },
+            "hs_codes": [
+                "7308.30",
+                "4418.20"
+            ],
+            "marks_and_numbers": "",
+            "oversize_details": null
         }
     ],
-    "totals": {
-        "total_containers": "1",
-        "total_gross_weight_kgs": "3386.000",
-        "total_tare_kgs": "",
-        "total_cbm": "24.1100"
+    "financial_information": {
+        "freight_terms": "OCEAN FREIGHT PREPAID",
+        "freight_status": "prepaid",
+        "declared_value": null,
+        "charges": [],
+        "total_amounts": null,
+        "payment_instructions": ""
     },
-    "hs_codes": [
-        "7308.30.00",
-        "4418.20.00"
-    ],
-    "freight_terms": "OCEAN FREIGHT PREPAID",
-    "charges": [],
-    "additional_info": {
-        "date_of_issue": "5 SEP 2021",
-        "place_of_issue": "E-BUSINESS INTERNATIONAL",
-        "tax_ids": [],
-        "zip_code": "",
-        "movement_type": "FCL/FCL, CY-CY",
-        "carrier": "NEW GOLDEN SEA SHIPPING PTE. LTD",
-        "signed_by": "MANAGING DIRECTOR",
-        "remarks": ""
-    }
+    "regulatory_and_legal": {
+        "governing_law": null,
+        "arbitration_details": null,
+        "limitation_clauses": null,
+        "clause_paramount": null,
+        "special_clauses": [],
+        "full_terms_text": ""
+    },
+    "references": {
+        "booking_number": "7882871910",
+        "sea_waybill_number": "COAU7882871910",
+        "service_contract_number": "cOsean VossolBoy N98s"
+    },
+    "additional_information": {
+        "shipper_load_stow_count_and_seal": "ON CY-CY TERM",
+        "destination_office_address": "COSCO SHIPPING LINES (S) PTE LTD, 16, RAFFLES QUAY, # 36-01 HONG~LEONG BUILDING, SINGAPORE 048581"
+    },
+    "cargo_items": []
 }

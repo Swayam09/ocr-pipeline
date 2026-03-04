@@ -1,69 +1,174 @@
 {
-    "document_type": "sea_waybill",
-    "waybill_bl_number": "EGLV022100200355",
-    "booking_number": "",
-    "voyage_number": "",
-    "shipper": {
-        "name": "SHIMIZU CORPORATION",
-        "address": "2-16-1_KYOBASHI, CHUO-KU,TOKYO",
-        "phone": "+81-3-3561-1111"
+    "document_identity": {
+        "document_type": "Sea Waybill",
+        "document_number": "022100200355",
+        "issue_date": "OCT.31,2021",
+        "carrier": "EVERGREEN LINE",
+        "carrier_agent": "EVERGREEN SHIPPING AGENCY (JAPAN) CORPORATION"
     },
-    "consignee": {
-        "name": "THE GOVERNMENT OF THE REPUBLIC OF THE PHILIPPINES THROUGH THE DEPARTMENT OF PUBLIC WORKS AND HIGHWAYS DPWH",
-        "address": "2ND STREET PORT AREA MANILA, PHILIPPINES",
-        "tax_id": "34-826-363-000"
-    },
-    "notify_party": {
-        "name": "SHIMIZU-ULTICON-TAKENAKA JV",
-        "address": "SHOPPES AT WOODLANE, FLOOR DIVERSION ROAD, BRGY. MA-A, 2ND, DAVAO CITY",
-        "contact": "NODA HIDEKI, TEL:+63-917-834-3396"
-    },
-    "vessel_details": {
-        "vessel_name": "M.V. EVER BLOOM 0958-048A",
-        "voyage_number": "",
-        "port_of_loading": "",
-        "port_of_discharge": "",
-        "place_of_receipt": "",
-        "place_of_delivery": "",
-        "freight_paid_at": "",
-        "number_of_originals": "",
-        "on_board_date": ""
-    },
-    "containers": [
+    "entities": [
         {
-            "container_no": "EITU3027858",
-            "container_type": "1X20",
-            "seal_no": "EMCQWJ4390",
-            "packages": "15 PALLETS",
-            "description": "PROJECT DAVAO CITY BYPASS",
-            "gross_weight_kgs": "12757.000",
-            "tare_kgs": "",
-            "cbm": "15.6800",
-            "oversize_note": ""
+            "role": "Shipper",
+            "name": "SHIMIZU CORPORATION",
+            "full_address": [
+                "2-16-1_KYOBASHI,",
+                "CHUO-KU, TOKYO",
+                "104-8370"
+            ],
+            "country": "JAPAN",
+            "contact": {
+                "phone": [
+                    "+81-3-3561-1111"
+                ],
+                "fax": [],
+                "email": [],
+                "tax_id": [],
+                "postal_codes": [
+                    "104-8370"
+                ]
+            }
+        },
+        {
+            "role": "Consignee",
+            "name": "THE GOVERNMENT OF THE REPUBLIC OF THE PHILIPPINES",
+            "full_address": [
+                "THROUGH THE DEPARTMENT OF PUBLIC WORKS AND HIGHWAYS (DPWH)",
+                "ADDRESS: _2ND_STREET PORT AREA",
+                "MANILA,",
+                "PHILIPPINES"
+            ],
+            "country": "PHILIPPINES",
+            "contact": {
+                "phone": [],
+                "fax": [],
+                "email": [],
+                "tax_id": [],
+                "postal_codes": []
+            }
+        },
+        {
+            "role": "Notify Party",
+            "name": "SHIMIZU-ULTICON-TAKENAKA JV",
+            "full_address": [
+                "Shoppes_At~wooDLane,",
+                "UNIT 4A, 2ND",
+                "FLOOR DIVERSION ROAD, BRGY. MA-A,",
+                "TALOMO DISTRICT",
+                "DAVAO CITY",
+                "8000"
+            ],
+            "country": "PHILIPPINES",
+            "contact": {
+                "phone": [
+                    "+63-917-834-3396"
+                ],
+                "fax": [],
+                "email": [],
+                "tax_id": [],
+                "postal_codes": [
+                    "8000"
+                ]
+            }
+        },
+        {
+            "role": "Also Notify Party",
+            "name": "MR. NODA HIDEKI",
+            "full_address": [],
+            "country": "",
+            "contact": {
+                "phone": [
+                    "+63-917-834-3396"
+                ],
+                "fax": [],
+                "email": [],
+                "tax_id": [],
+                "postal_codes": []
+            }
+        },
+        {
+            "role": "Forwarding Agent",
+            "name": "HYOKI KAIUN KAISHA LTD.",
+            "full_address": [],
+            "country": "",
+            "contact": {
+                "phone": [],
+                "fax": [],
+                "email": [],
+                "tax_id": [],
+                "postal_codes": []
+            }
         }
     ],
-    "totals": {
-        "total_containers": "1",
-        "total_gross_weight_kgs": "12757.000",
-        "total_tare_kgs": "",
-        "total_cbm": "15.6800"
+    "transport_details": {
+        "pre_carriage_by": "EVERGREEN",
+        "vessel": "M.V. EVER BLOOM",
+        "voyage_number": "0958-048A",
+        "container_number": "EITU3027858",
+        "container_type": "20'",
+        "seal_number": "EMCQWJ4390"
     },
-    "hs_codes": [
-        "3824.99"
+    "cargo": [
+        {
+            "container_number": "EITU3027858",
+            "container_type": "20'",
+            "seal_number": "EMCQWJ4390",
+            "package_count": "16",
+            "package_type": "pallets",
+            "goods_description": [
+                "PROJECT DAVAO CITY BYPASS CONSTRUCTION PROJECT,",
+                "PACKAGE I-1",
+                "STA. 12+800 TO STA. 23+500",
+                "AGFINJECTION MATERIALS 11,849KG"
+            ],
+            "gross_weight": "12,757.000 kgs",
+            "tare_weight": "",
+            "measurement_cbm": "15.6800 CBM",
+            "dangerous_goods": [
+                {
+                    "un_number": "1760",
+                    "imo_class": "8",
+                    "packing_group": "III"
+                },
+                {
+                    "un_number": "2810",
+                    "imo_class": "d11",
+                    "packing_group": "II"
+                }
+            ],
+            "hs_codes": [
+                "3824.99"
+            ],
+            "marks_and_numbers": "",
+            "oversize_details": ""
+        }
     ],
-    "freight_terms": "OCEAN FREIGHT PREPAID",
-    "charges": [],
-    "additional_info": {
-        "date_of_issue": "MON NOV 01 2021",
-        "place_of_issue": "",
-        "tax_ids": [
-            "34-826-363-000",
-            "766-142-825-000"
-        ],
-        "zip_code": "1018",
-        "movement_type": "",
-        "carrier": "EVERGREEN LINE",
-        "signed_by": "",
-        "remarks": ""
-    }
+    "financial_information": {
+        "freight_terms": "PREPAID",
+        "freight_status": "prepaid",
+        "declared_value": "",
+        "charges": [],
+        "total_amounts": "",
+        "payment_instructions": ""
+    },
+    "regulatory_and_legal": {
+        "governing_law": "",
+        "arbitration_details": "",
+        "limitation_clauses": "",
+        "clause_paramount": "",
+        "special_clauses": [],
+        "full_terms_text": ""
+    },
+    "references": {
+        "document_number": "022100200355",
+        "attachment": "A Joint Scrvice Agrcement"
+    },
+    "additional_information": {
+        "export_references": "",
+        "point_and_country_of_origin": "",
+        "department_of_public_works_and_highways": "2ND STREET PORT AREA",
+        "tax_id": "134-826-363-000",
+        "postal_code": "1018",
+        "jica_l_a_no": "PH-261 AND PH-273"
+    },
+    "cargo_items": []
 }

@@ -12,7 +12,7 @@ def get_center(bbox):
     return sum(xs) / 4, sum(ys) / 4
 
 
-def group_into_rows(words, y_tolerance=12):
+def group_into_rows(words, y_tolerance=18):
     """
     Group OCR word detections into rows based on Y coordinate proximity.
     Returns list of rows, each row is a list of (x, text) tuples sorted left-to-right.
@@ -80,13 +80,11 @@ def run_ocr_on_images(image_dir, output_dir, y_tolerance=12):
 
         page_structured = []
         for row in rows:
-            # Join words in the row with tab (preserves column separation)
             row_text = "\t".join(w[2] for w in row)
             page_structured.append(row_text)
 
-            # Also add individual words to flat list
-            for _, _, text in row:
-                all_flat_lines.append(text)
+            # Add full row (not individual words)
+            all_flat_lines.append(row_text)
 
         all_structured_rows.extend(page_structured)
 

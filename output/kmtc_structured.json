@@ -1,64 +1,169 @@
 {
-    "document_type": "non_negotiable_sea_waybill",
-    "waybill_bl_number": "KMTCSHAI340758",
-    "booking_number": "CN04505895",
-    "voyage_number": "/002S",
-    "shipper": {
-        "name": "SHANGHAI YINGHUANG INTERNATIONAL LOGISTICS CO.,LTD",
-        "address": "7TH FLOOR, BUILDING A, 630 LONGCHANG ROAD, YANGPU DISTRICT, SHANGHAI",
-        "phone": "021-61487939"
+    "document_identity": {
+        "document_type": "Non-Negotiable Sea Waybill",
+        "waybill_no": "KMTCSHAI340758",
+        "booking_no": "CN04505895"
     },
-    "consignee": {
-        "name": "HAKOVO PTE LTD",
-        "address": "PSA BUILDING 3, 3 HARBOUR DRIVE, SINGAPORE 117404",
-        "tax_id": "201608305N"
-    },
-    "notify_party": {
-        "name": "HAKOVO PTE LTD",
-        "address": "PSA BUILDING 3, 3 HARBOUR DRIVE, SINGAPORE 117404",
-        "contact": "TAKA.AKAHODANI@HAKOVO.COM"
-    },
-    "vessel_details": {
-        "vessel_name": "YM COOPERATION",
-        "voyage_number": "/002S",
+    "entities": [
+        {
+            "role": "shipper",
+            "name": "SHANGHAI YINGHUANG INTERNATIONAL LOGISTICS CO.,LTD",
+            "full_address": [
+                "7TH FLOOR, BUILDING A,",
+                "630 LONGCHANG ROAD,",
+                "YANGPU DISTRICT, SHANGHAI"
+            ],
+            "country": "CHINA",
+            "contact": {
+                "phone": [
+                    "021-61487939"
+                ],
+                "fax": [],
+                "email": [],
+                "tax_id": [],
+                "postal_codes": []
+            }
+        },
+        {
+            "role": "consignee",
+            "name": "HAKOVO PTE LTD",
+            "full_address": [
+                "PSA BUILDING 3",
+                "3 HARBOUR DRIVE",
+                "SINGAPORE 117404"
+            ],
+            "country": "SINGAPORE",
+            "contact": {
+                "phone": [],
+                "fax": [],
+                "email": [
+                    "TAKA.AKAHODANI@HAKOVO.COM"
+                ],
+                "tax_id": [
+                    "201608305N"
+                ],
+                "postal_codes": []
+            }
+        },
+        {
+            "role": "notify_party",
+            "name": "HAKOVO PTE LTD",
+            "full_address": [
+                "PSA BUILDING 3",
+                "3 HARBOUR DRIVE",
+                "SINGAPORE 117404"
+            ],
+            "country": "SINGAPORE",
+            "contact": {
+                "phone": [],
+                "fax": [],
+                "email": [
+                    "TAKA.AKAHODANI@HAKOVO.COM"
+                ],
+                "tax_id": [
+                    "201608305N"
+                ],
+                "postal_codes": []
+            }
+        },
+        {
+            "role": "carrier",
+            "name": "KOREA MARINE TRANSPORT CO.,LTD.",
+            "full_address": [],
+            "country": "",
+            "contact": {
+                "phone": [],
+                "fax": [],
+                "email": [
+                    "www.ekmtc.com"
+                ],
+                "tax_id": [],
+                "postal_codes": []
+            }
+        },
+        {
+            "role": "forwarding_agent",
+            "name": "KMTC (SINGAPORE) PTE.LTD.",
+            "full_address": [
+                "200 CANTONMENT ROAD,",
+                "16-02A, SOUTH POINT,",
+                "SINGAPORE 089763"
+            ],
+            "country": "SINGAPORE",
+            "contact": {
+                "phone": [
+                    "65-6220-8558"
+                ],
+                "fax": [
+                    "65-6220-9115"
+                ],
+                "email": [],
+                "tax_id": [],
+                "postal_codes": []
+            }
+        }
+    ],
+    "transport_details": {
+        "vessel_voy_no": "YM COOPERATION /002S",
         "port_of_loading": "SHANGHAI, CHINA",
         "port_of_discharge": "SINGAPORE",
         "place_of_receipt": "",
         "place_of_delivery": "",
-        "freight_paid_at": "",
-        "number_of_originals": "ZERO(0",
-        "on_board_date": "Nov.11,2021"
+        "pre_carriage_by": "",
+        "final_destination": ""
     },
-    "containers": [
+    "cargo": [
         {
-            "container_no": "TXGU6055502",
-            "container_type": "1X40'HC",
-            "seal_no": "CD307430",
-            "packages": "116CARTONS",
-            "description": "WOODEN DOOR FRAME",
-            "gross_weight_kgs": "4700.000",
-            "tare_kgs": "",
-            "cbm": "56.8400",
-            "oversize_note": ""
+            "container_number": "Txgu6055502",
+            "seal_number": "CD307430",
+            "package_count": "116",
+            "package_type": "CARTONS",
+            "goods_description": "WOODEN DOOR FRAME",
+            "gross_weight": 4700.0,
+            "tare_weight": 0,
+            "measurement_cbm": 56.84,
+            "dangerous_goods": {
+                "un_number": "",
+                "imo_class": "",
+                "packing_group": ""
+            },
+            "hs_codes": [],
+            "marks_and_numbers": "",
+            "oversize_details": ""
         }
     ],
-    "totals": {
-        "total_containers": "ONE",
-        "total_gross_weight_kgs": "",
-        "total_tare_kgs": "",
-        "total_cbm": ""
+    "financial_information": {
+        "freight_terms": "FREIGHT PREPAID",
+        "freight_status": "prepaid",
+        "declared_value": 0,
+        "charges": [],
+        "total_amounts": {
+            "total_prepaid_in_local_currency": 0
+        },
+        "payment_instructions": ""
     },
-    "hs_codes": [],
-    "freight_terms": "FREIGHT PREPAID",
-    "charges": [],
-    "additional_info": {
-        "date_of_issue": "Nov.11,2021",
-        "place_of_issue": "SHANGHAI,CHINA",
-        "tax_ids": [],
-        "zip_code": "",
-        "movement_type": "CY-CY",
-        "carrier": "Korea Marine Transport Co., Ltd",
-        "signed_by": "",
-        "remarks": ""
-    }
+    "regulatory_and_legal": {
+        "governing_law": "",
+        "arbitration_details": "",
+        "limitation_clauses": "",
+        "clause_paramount": "",
+        "special_clauses": [],
+        "full_terms_text": "THIS CONTRACT is subject to the terms and conditions, including but not limited to. Clause Paramount, Governing Law and Arbitration Clause, Liberties Clause, Valuable Goods Clause, Marine Transport Co.,Ltd.Bill of Lading(available from the Carrier, its agents and at www.ekmtc.com)."
+    },
+    "references": {
+        "number_of_original_b_l": 0,
+        "place_and_date_of_issue": "SHANGHAI, CHINA, Nov.11,2021"
+    },
+    "additional_information": {
+        "shipper_load_count_seal": "SHIPPER'S LOAD, COUNT & SEAL",
+        "said_to_contain": "SAID TO CONTAIN",
+        "general_agent": "KMTC (SINGAPORE) PTE.LTD.",
+        "definition": "1. DEFINITIONI",
+        "clause_paramount": "2. CLAUSE PARAMOUNT",
+        "responsibility": "6. RESPONSIBILITY",
+        "applicability_to_action_in_tort": "18. APPLICABILITY TO ACTION IN TORT",
+        "merchant_responsibility": ". MERCHANT'S RESPONSIBILITY",
+        "limitation_of_liability_for_loss_or_damage": "O. LIMITATION OF LIABILITY FOR LOSS OR DAMAGI"
+    },
+    "cargo_items": []
 }
